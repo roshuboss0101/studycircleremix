@@ -12,12 +12,17 @@ import { CreateGroupModal } from './components/CreateGroupModal';
 import { GroupDetailModal } from './components/GroupDetailModal';
 import { TeacherGuideModal } from './components/TeacherGuideModal';
 import { CheckCircle2, Info, AlertTriangle, Users } from 'lucide-react';
+import { Semester } from './types';
 
 const AppContent: React.FC = () => {
   const { activeTab, toast, setIsTeacherGuideOpen, allStudents, switchStudent, createDemoStudent, setActiveTab } = useApp();
   const [creatingAccount, setCreatingAccount] = React.useState(false);
   const [name, setName] = React.useState('');
   const [major, setMajor] = React.useState('');
+  const [college, setCollege] = React.useState('');
+  const [semester, setSemester] = React.useState<Semester>('Semester 1');
+  const [subjects, setSubjects] = React.useState('');
+  const [formError, setFormError] = React.useState('');
   const [signedIn, setSignedIn] = React.useState(() => {
     try { return sessionStorage.getItem('studycircle_demo_signed_in') === 'true'; } catch { return false; }
   });
@@ -35,14 +40,22 @@ const AppContent: React.FC = () => {
 
   const createAccount = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!name.trim() || !major.trim()) return;
-    createDemoStudent(name, major);
+    const subjectList = subjects.split(',').map(subject => subject.trim()).filter(Boolean);
+    if (!name.trim() || !college.trim() || !major.trim() || subjectList.length === 0) {
+      setFormError('Please fill in every field and add at least one subject.');
+      return;
+    }
+    createDemoStudent({ name: name.trim(), college: college.trim(), major: major.trim(), semester, subjects: subjectList });
     setActiveTab('dashboard');
     try { sessionStorage.setItem('studycircle_demo_signed_in', 'true'); } catch { /* Session remains active in memory. */ }
     setSignedIn(true);
     setCreatingAccount(false);
     setName('');
     setMajor('');
+    setCollege('');
+    setSemester('Semester 1');
+    setSubjects('');
+    setFormError('');
   };
 
   if (!signedIn) return (
@@ -52,7 +65,11 @@ const AppContent: React.FC = () => {
         <div className="mt-12"><p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Demo access</p><h1 className="mt-3 text-3xl font-bold tracking-tight">{creatingAccount ? 'Create a demo account.' : 'Welcome to your study space.'}</h1><p className="mt-3 text-sm leading-relaxed text-zinc-500">{creatingAccount ? 'Add a profile to explore StudyCircle on this browser.' : 'Choose a student to explore StudyCircle. No password is needed.'}</p></div>
         {creatingAccount ? <form onSubmit={createAccount} className="mt-8 space-y-4">
           <label className="block text-sm font-medium">Name<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} className="mt-2 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 outline-none focus:border-zinc-900" /></label>
+          <label className="block text-sm font-medium">College<input required maxLength={120} value={college} onChange={e => setCollege(e.target.value)} className="mt-2 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 outline-none focus:border-zinc-900" /></label>
           <label className="block text-sm font-medium">Major<input required maxLength={100} value={major} onChange={e => setMajor(e.target.value)} className="mt-2 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 outline-none focus:border-zinc-900" /></label>
+          <label className="block text-sm font-medium">Semester<select value={semester} onChange={e => setSemester(e.target.value as Semester)} className="mt-2 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 outline-none focus:border-zinc-900">{Array.from({ length: 8 }, (_, index) => <option key={index} value={`Semester ${index + 1}`}>Semester {index + 1}</option>)}</select></label>
+          <label className="block text-sm font-medium">Subjects <span className="font-normal text-zinc-500">(separate with commas)</span><input required maxLength={500} value={subjects} onChange={e => setSubjects(e.target.value)} placeholder="e.g. Calculus I, Physics I" className="mt-2 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 outline-none focus:border-zinc-900" /></label>
+          {formError && <p role="alert" className="text-sm text-red-700">{formError}</p>}
           <button type="submit" className="w-full rounded-lg bg-zinc-900 px-4 py-3 text-sm font-semibold text-white hover:bg-zinc-700">Create demo account</button>
           <button type="button" onClick={() => setCreatingAccount(false)} className="w-full py-2 text-sm text-zinc-600 hover:text-zinc-950">Back to sign in</button>
         </form> : <><div className="mt-8 overflow-hidden rounded-xl border border-zinc-200 bg-white divide-y divide-zinc-100">

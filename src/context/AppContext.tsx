@@ -27,7 +27,7 @@ interface AppContextType {
   currentUser: StudentProfile;
   allStudents: StudentProfile[];
   switchStudent: (studentId: string) => void;
-  createDemoStudent: (name: string, major: string) => void;
+  createDemoStudent: (profile: Pick<StudentProfile, 'name' | 'college' | 'major' | 'semester' | 'subjects'>) => void;
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
   studyGroups: StudyGroup[];
@@ -232,11 +232,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const createDemoStudent = (name: string, major: string) => {
+  const createDemoStudent = (profile: Pick<StudentProfile, 'name' | 'college' | 'major' | 'semester' | 'subjects'>) => {
     const id = `student-${crypto.randomUUID()}`;
     const student: StudentProfile = {
-      id, name: name.trim(), major: major.trim(), email: '', college: '',
-      semester: 'Semester 1', subjects: [], bio: '', studyStreakDays: 0,
+      id, ...profile, email: '', bio: '', studyStreakDays: 0,
       avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(id)}`,
     };
     setAllStudents((students) => [...students, student]);
