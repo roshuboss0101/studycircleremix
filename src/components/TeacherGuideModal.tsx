@@ -25,7 +25,7 @@ export const TeacherGuideModal: React.FC = () => {
         {/* Header */}
         <div className="flex items-start justify-between border-b border-slate-100 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-zinc-100 text-zinc-700 flex items-center justify-center shrink-0">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
@@ -49,15 +49,15 @@ export const TeacherGuideModal: React.FC = () => {
         <div className="space-y-5 text-xs sm:text-sm text-slate-700">
           
           {/* Section 1: The Problem & Solution */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 border border-purple-200/80 space-y-2">
-            <h3 className="font-bold text-purple-950 flex items-center gap-2 text-sm">
-              <Sparkles className="w-4 h-4 text-purple-700" />
+          <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-2">
+            <h3 className="font-bold text-zinc-950 flex items-center gap-2 text-sm">
+              <Sparkles className="w-4 h-4 text-zinc-700" />
               <span>The Problem We Are Solving</span>
             </h3>
-            <p className="text-purple-900/90 leading-relaxed text-xs">
+            <p className="text-zinc-900/90 leading-relaxed text-xs">
               <strong>College freshmen face high isolation and overwhelming coursework</strong> in difficult foundational classes like Calculus, Programming, and Chemistry. Traditional group chats quickly become cluttered, and students don&apos;t know which classmates share their goals.
             </p>
-            <p className="text-purple-900/90 leading-relaxed text-xs">
+            <p className="text-zinc-900/90 leading-relaxed text-xs">
               <strong>StudyCircle provides an all-in-one hub:</strong> modern Reels-based discovery, structured group size limits, owner approval workflows, integrated assignment tracking with progress calculation, and shared calendar scheduling.
             </p>
           </div>
@@ -71,7 +71,7 @@ export const TeacherGuideModal: React.FC = () => {
             <div className="space-y-2.5">
               {/* Step 1 */}
               <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-zinc-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
                   1
                 </span>
                 <div>
@@ -86,13 +86,13 @@ export const TeacherGuideModal: React.FC = () => {
 
               {/* Step 2 */}
               <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-zinc-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
                   2
                 </span>
                 <div>
                   <h4 className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
                     <span>Show the Reels Discovery Feed</span>
-                    <Film className="w-3.5 h-3.5 text-purple-600" />
+                    <Film className="w-3.5 h-3.5 text-zinc-600" />
                   </h4>
                   <p className="text-slate-500 text-[11px] mt-0.5">
                     Click <strong>&quot;Reels Feed&quot;</strong> in the top bar. Press the Up/Down arrow buttons to showcase vertical cards with group goals, meeting times, member limits, and the interactive &quot;Join&quot; button.
@@ -102,7 +102,7 @@ export const TeacherGuideModal: React.FC = () => {
 
               {/* Step 3 */}
               <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-zinc-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
                   3
                 </span>
                 <div>
@@ -117,7 +117,7 @@ export const TeacherGuideModal: React.FC = () => {
 
               {/* Step 4 */}
               <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-zinc-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
                   4
                 </span>
                 <div>
@@ -135,7 +135,7 @@ export const TeacherGuideModal: React.FC = () => {
           {/* Section 3: Technical Highlights */}
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <h3 className="font-bold text-slate-900 flex items-center gap-2 text-xs uppercase tracking-wider">
-              <Layers className="w-4 h-4 text-purple-600" />
+              <Layers className="w-4 h-4 text-zinc-600" />
               <span>Technical Architecture Highlights</span>
             </h3>
             <ul className="list-disc list-inside space-y-1 text-slate-600 text-xs">
@@ -154,7 +154,7 @@ export const TeacherGuideModal: React.FC = () => {
           </span>
           <button
             onClick={() => setIsTeacherGuideOpen(false)}
-            className="px-5 py-2 text-xs font-semibold text-white bg-purple-700 hover:bg-purple-800 rounded-xl transition-colors shadow-sm"
+            className="px-5 py-2 text-xs font-semibold text-white bg-zinc-700 hover:bg-zinc-800 rounded-xl transition-colors shadow-sm"
           >
             Got It, Let&apos;s Demo!
           </button>

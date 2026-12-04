@@ -13,6 +13,7 @@ import {
   Users,
   ChevronDown,
   LayoutDashboard,
+  Bell,
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -25,13 +26,14 @@ export const Navbar: React.FC = () => {
     setIsCreateGroupOpen,
     setIsTeacherGuideOpen,
     joinRequests,
+    studyGroups,
   } = useApp();
 
   const [isSwitcherOpen, setIsSwitcherOpen] = useState(false);
 
   // Check pending requests for groups owned by current user
   const pendingRequestsCount = joinRequests.filter(
-    (r) => r.status === 'pending'
+    (r) => r.status === 'pending' && studyGroups.some((g) => g.id === r.groupId && g.ownerId === currentUser.id)
   ).length;
 
   const navLinks: { id: ActiveTab; label: string; icon: React.ReactNode }[] = [
@@ -44,24 +46,24 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 bg-[#fafafa]/95 backdrop-blur-md border-b border-zinc-200">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
         
         {/* Zone 1: Brand Wordmark */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => setActiveTab('dashboard')}
-            className="flex items-center gap-2.5 text-left focus:outline-none group"
+            className="flex items-center gap-2 text-left focus:outline-none group"
             aria-label="StudyCircle Home"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-blue-500 flex items-center justify-center text-white shadow-sm shadow-purple-500/20 group-hover:scale-105 transition-transform">
-              <Users className="w-5 h-5 text-white" />
+            <div className="w-8 h-8 rounded-lg bg-zinc-900 flex items-center justify-center text-white group-hover:bg-zinc-700 transition-colors">
+              <Users className="w-4 h-4 text-white" />
             </div>
             <div className="flex flex-col">
-              <span className="font-['Outfit'] font-bold text-lg tracking-tight bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-600 bg-clip-text text-transparent">
+              <span className="font-['Outfit'] font-bold text-lg tracking-tight text-zinc-900">
                 StudyCircle
               </span>
-              <span className="text-[10px] font-medium text-slate-400 tracking-wider uppercase -mt-0.5 hidden sm:block">
+              <span className="text-[10px] font-medium text-zinc-400 tracking-wider uppercase -mt-0.5 hidden sm:block">
                 College Study Hub
               </span>
             </div>
@@ -69,23 +71,23 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Zone 2: Navigation Links (Single-line, unboxed text) */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-3 py-2 text-sm font-medium transition-all rounded-lg whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-2 px-2.5 py-2 text-sm font-medium transition-all rounded-md whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'text-purple-700 bg-purple-50/80 font-semibold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                    ? 'text-zinc-950 bg-zinc-200 font-semibold'
+                    : 'text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100'
                 }`}
               >
                 {tab.icon}
                 <span>{tab.label}</span>
                 {tab.id === 'reels' && (
-                  <span className="text-[10px] font-semibold text-purple-600 bg-purple-100/70 px-1.5 py-0.2 rounded-sm ml-0.5">
+                  <span className="text-[10px] font-semibold text-zinc-500 bg-zinc-100 px-1.5 py-0.2 rounded-sm ml-0.5">
                     Live
                   </span>
                 )}
@@ -96,20 +98,24 @@ export const Navbar: React.FC = () => {
 
         {/* Zone 3: Actions & Student Switcher */}
         <div className="flex items-center gap-2.5 shrink-0">
+          <button onClick={() => setActiveTab('notifications')} aria-label={`Notifications${pendingRequestsCount ? `, ${pendingRequestsCount} pending` : ''}`} className={`relative p-2 rounded-lg hover:bg-zinc-100 ${activeTab === 'notifications' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-600'}`}>
+            <Bell className="w-5 h-5" />
+            {pendingRequestsCount > 0 && <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-zinc-900 text-white text-[10px] leading-4 text-center">{pendingRequestsCount}</span>}
+          </button>
           {/* Teacher presentation cheatsheet button */}
           <button
             onClick={() => setIsTeacherGuideOpen(true)}
             title="College Teacher Demo Guide"
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-purple-700 bg-purple-50 border border-purple-200/80 rounded-lg hover:bg-purple-100/80 transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-colors whitespace-nowrap shrink-0"
           >
-            <HelpCircle className="w-3.5 h-3.5 text-purple-600" />
+            <HelpCircle className="w-3.5 h-3.5" />
             <span>Teacher Guide</span>
           </button>
 
           {/* Create Study Group CTA */}
           <button
             onClick={() => setIsCreateGroupOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all shadow-sm shadow-purple-600/20 active:scale-95 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-zinc-900 rounded-lg hover:bg-zinc-700 transition-all active:scale-95 whitespace-nowrap shrink-0"
           >
             <PlusCircle className="w-4 h-4" />
             <span className="hidden sm:inline">Create Group</span>
@@ -120,14 +126,14 @@ export const Navbar: React.FC = () => {
           <div className="relative">
             <button
               onClick={() => setIsSwitcherOpen(!isSwitcherOpen)}
-              className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 border border-slate-200/80 transition-colors text-left"
+              className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-zinc-100 border border-zinc-200 transition-colors text-left"
               aria-label="Student Account Menu"
               aria-expanded={isSwitcherOpen}
             >
               <img
                 src={currentUser.avatarUrl}
                 alt={currentUser.name}
-                className="w-7 h-7 rounded-full bg-purple-100 border border-purple-200"
+                className="w-7 h-7 rounded-full bg-zinc-100 border border-zinc-200"
               />
               <div className="hidden lg:flex flex-col text-left text-xs leading-tight">
                 <span className="font-semibold text-slate-800 truncate max-w-[100px]">
@@ -162,8 +168,8 @@ export const Navbar: React.FC = () => {
                       <button
                         key={student.id}
                         onClick={() => switchStudent(student.id)}
-                        className={`w-full flex items-center gap-3 px-3.5 py-2 text-left hover:bg-purple-50/60 transition-colors ${
-                          isSelected ? 'bg-purple-50/80 text-purple-900 font-medium' : 'text-slate-700'
+                        className={`w-full flex items-center gap-3 px-3.5 py-2 text-left hover:bg-zinc-50/60 transition-colors ${
+                          isSelected ? 'bg-zinc-50/80 text-zinc-900 font-medium' : 'text-slate-700'
                         }`}
                       >
                         <img
@@ -175,7 +181,7 @@ export const Navbar: React.FC = () => {
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-semibold truncate">{student.name}</span>
                             {isSelected && (
-                              <span className="text-[10px] text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded font-medium">
+                              <span className="text-[10px] text-zinc-700 bg-zinc-100 px-1.5 py-0.5 rounded font-medium">
                                 Active
                               </span>
                             )}
@@ -193,7 +199,7 @@ export const Navbar: React.FC = () => {
                       setActiveTab('profile');
                       setIsSwitcherOpen(false);
                     }}
-                    className="w-full text-center text-xs text-purple-700 hover:text-purple-800 font-medium py-1"
+                    className="w-full text-center text-xs text-zinc-700 hover:text-zinc-800 font-medium py-1"
                   >
                     View & Edit Profile Details →
                   </button>
@@ -214,7 +220,7 @@ export const Navbar: React.FC = () => {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-center justify-center py-1 transition-colors ${
-                  isActive ? 'text-purple-700' : 'text-slate-400 hover:text-slate-600'
+                  isActive ? 'text-zinc-700' : 'text-slate-400 hover:text-slate-600'
                 }`}
               >
                 <div className="w-5 h-5 flex items-center justify-center">

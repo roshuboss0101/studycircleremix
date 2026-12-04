@@ -313,11 +313,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     tags: string[];
   }) => {
     const gradients = [
-      'from-purple-600 via-indigo-600 to-blue-700',
-      'from-blue-600 via-indigo-600 to-purple-800',
-      'from-indigo-600 via-purple-600 to-pink-600',
-      'from-violet-600 via-purple-600 to-fuchsia-700',
-      'from-sky-600 via-blue-600 to-indigo-700',
+      'from-zinc-600 via-zinc-600 to-blue-700',
+      'from-blue-600 via-zinc-600 to-zinc-800',
+      'from-zinc-600 via-zinc-600 to-pink-600',
+      'from-zinc-600 via-zinc-600 to-zinc-700',
+      'from-sky-600 via-blue-600 to-zinc-700',
     ];
     const vibeColor = gradients[Math.floor(Math.random() * gradients.length)];
 

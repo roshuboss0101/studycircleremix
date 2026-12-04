@@ -94,4 +94,4 @@ export interface StudySession {
   hostName: string;
 }
 
-export type ActiveTab = 'dashboard' | 'reels' | 'explore' | 'assignments' | 'calendar' | 'profile';
+export type ActiveTab = 'dashboard' | 'reels' | 'explore' | 'assignments' | 'calendar' | 'profile' | 'notifications';

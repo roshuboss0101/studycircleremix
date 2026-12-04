@@ -90,26 +90,26 @@ export const ProfileView: React.FC = () => {
       {/* Profile Header Card */}
       <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm relative overflow-hidden">
         {/* Subtle top banner strip */}
-        <div className="h-28 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-600 mb-6" />
+        <div className="h-28 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 bg-zinc-900 mb-6" />
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 -mt-16 sm:-mt-20">
           <div className="flex flex-col sm:flex-row sm:items-end gap-4">
             <img
               src={currentUser.avatarUrl}
               alt={currentUser.name}
-              className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-4 border-white shadow-xl bg-purple-50 object-cover"
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-4 border-white shadow-xl bg-zinc-50 object-cover"
             />
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <h1 className="font-['Outfit'] text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                   {currentUser.name}
                 </h1>
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700">
                   {currentUser.semester}
                 </span>
               </div>
               <p className="text-xs sm:text-sm font-medium text-slate-600 flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-purple-600" />
+                <GraduationCap className="w-4 h-4 text-zinc-600" />
                 <span>{currentUser.major}</span>
                 <span aria-hidden="true">·</span>
                 <span>{currentUser.college}</span>
@@ -127,9 +127,9 @@ export const ProfileView: React.FC = () => {
             </button>
             <button
               onClick={() => setIsTeacherGuideOpen(true)}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-zinc-700 bg-zinc-50 hover:bg-zinc-100 rounded-xl transition-colors"
             >
-              <HelpCircle className="w-3.5 h-3.5 text-purple-600" />
+              <HelpCircle className="w-3.5 h-3.5 text-zinc-600" />
               <span>Demo Guide</span>
             </button>
             <button
@@ -159,7 +159,7 @@ export const ProfileView: React.FC = () => {
           {currentUser.subjects.map((subj) => (
             <span
               key={subj}
-              className="px-3 py-1 text-xs font-semibold rounded-lg bg-purple-50 text-purple-700 border border-purple-100"
+              className="px-3 py-1 text-xs font-semibold rounded-lg bg-zinc-50 text-zinc-700 border border-zinc-100"
             >
               {subj}
             </span>
@@ -170,7 +170,7 @@ export const ProfileView: React.FC = () => {
       {/* 3 Metric Summary Boxes */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-zinc-50 text-zinc-600 flex items-center justify-center shrink-0">
             <Users className="w-6 h-6" />
           </div>
           <div>
@@ -221,13 +221,13 @@ export const ProfileView: React.FC = () => {
               <div
                 key={group.id}
                 onClick={() => setSelectedGroupForModal(group)}
-                className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-purple-300 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between space-y-3"
+                className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-zinc-300 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between space-y-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-purple-700">{group.subject}</span>
+                    <span className="font-bold text-zinc-700">{group.subject}</span>
                     <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
-                      isOwner ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-600'
+                      isOwner ? 'bg-zinc-100 text-zinc-800' : 'bg-slate-100 text-slate-600'
                     }`}>
                       {isOwner ? 'Circle Lead' : 'Member'}
                     </span>
@@ -281,12 +281,12 @@ export const ProfileView: React.FC = () => {
       </div>
 
       {/* Student Profile Switcher Bar */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 border border-purple-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-sm font-bold text-purple-950">
+          <h3 className="text-sm font-bold text-zinc-950">
             Switch Demo Student Account
           </h3>
-          <p className="text-xs text-purple-800/80 mt-0.5">
+          <p className="text-xs text-zinc-800/80 mt-0.5">
             Test how StudyCircle looks for classmates with different majors (CS, BioMed, ECE)
           </p>
         </div>
@@ -298,8 +298,8 @@ export const ProfileView: React.FC = () => {
               onClick={() => switchStudent(s.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 s.id === currentUser.id
-                  ? 'bg-purple-700 text-white shadow-sm'
-                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-purple-100/50'
+                  ? 'bg-zinc-700 text-white shadow-sm'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-zinc-100/50'
               }`}
             >
               {s.name}
@@ -329,7 +329,7 @@ export const ProfileView: React.FC = () => {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
                 />
               </div>
 
@@ -343,7 +343,7 @@ export const ProfileView: React.FC = () => {
                     required
                     value={college}
                     onChange={(e) => setCollege(e.target.value)}
-                    className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                    className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
                   />
                 </div>
 
@@ -354,7 +354,7 @@ export const ProfileView: React.FC = () => {
                   <select
                     value={semester}
                     onChange={(e) => setSemester(e.target.value as Semester)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   >
                     <option value="Semester 1">Semester 1</option>
                     <option value="Semester 2">Semester 2</option>
@@ -377,7 +377,7 @@ export const ProfileView: React.FC = () => {
                   required
                   value={major}
                   onChange={(e) => setMajor(e.target.value)}
-                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
                 />
               </div>
 
@@ -390,7 +390,7 @@ export const ProfileView: React.FC = () => {
                   value={subjectsText}
                   onChange={(e) => setSubjectsText(e.target.value)}
                   placeholder="Calculus I, Intro to Python, Digital Logic"
-                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
                 />
               </div>
 
@@ -402,7 +402,7 @@ export const ProfileView: React.FC = () => {
                   rows={3}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white resize-none"
+                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white resize-none"
                 />
               </div>
 
@@ -416,7 +416,7 @@ export const ProfileView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 rounded-xl shadow-sm transition-all"
+                  className="px-5 py-2 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-700 rounded-xl shadow-sm transition-all"
                 >
                   Save Changes
                 </button>

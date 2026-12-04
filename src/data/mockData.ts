@@ -78,7 +78,7 @@ export const INITIAL_STUDY_GROUPS: StudyGroup[] = [
     ownerName: 'Alex Rivera',
     ownerAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=AlexRivera',
     tags: ['Derivatives', 'Exam Prep', 'Problem Solving', 'Calculus'],
-    vibeColor: 'from-purple-600 via-indigo-600 to-blue-700',
+    vibeColor: 'from-zinc-600 via-zinc-600 to-blue-700',
     createdAt: '2026-09-01',
   },
   {
@@ -126,7 +126,7 @@ export const INITIAL_STUDY_GROUPS: StudyGroup[] = [
     ownerName: 'Marcus Vance',
     ownerAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=MarcusVance',
     tags: ['Python', 'Pair Programming', 'Algorithms', 'Beginner Friendly'],
-    vibeColor: 'from-blue-600 via-cyan-600 to-indigo-700',
+    vibeColor: 'from-blue-600 via-cyan-600 to-zinc-700',
     createdAt: '2026-09-02',
   },
   {
@@ -160,7 +160,7 @@ export const INITIAL_STUDY_GROUPS: StudyGroup[] = [
     ownerName: 'Priya Patel',
     ownerAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=PriyaPatel',
     tags: ['Stoichiometry', 'Lab Reports', 'Active Recall', 'Pre-Med'],
-    vibeColor: 'from-violet-600 via-purple-600 to-fuchsia-700',
+    vibeColor: 'from-zinc-600 via-zinc-600 to-zinc-700',
     createdAt: '2026-09-05',
   },
   {
@@ -201,7 +201,7 @@ export const INITIAL_STUDY_GROUPS: StudyGroup[] = [
     ownerName: 'Tariq Al-Mansoor',
     ownerAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=TariqAlMansoor',
     tags: ['Newtonian Mechanics', 'Rotational Dynamics', 'Physics', 'Vector Math'],
-    vibeColor: 'from-indigo-600 via-blue-600 to-purple-800',
+    vibeColor: 'from-zinc-600 via-blue-600 to-zinc-800',
     createdAt: '2026-09-06',
   },
   {
@@ -235,7 +235,7 @@ export const INITIAL_STUDY_GROUPS: StudyGroup[] = [
     ownerName: 'Alex Rivera',
     ownerAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=AlexRivera',
     tags: ['K-Maps', 'Logic Gates', 'Hardware Lab', 'Boolean Algebra'],
-    vibeColor: 'from-purple-700 via-violet-700 to-indigo-900',
+    vibeColor: 'from-zinc-700 via-zinc-700 to-zinc-900',
     createdAt: '2026-09-10',
   },
   {
@@ -262,7 +262,7 @@ export const INITIAL_STUDY_GROUPS: StudyGroup[] = [
     ownerName: 'Chloe Bennett',
     ownerAvatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=ChloeBennett',
     tags: ['Essay Writing', 'Peer Review', 'Citations', 'Freshman Core'],
-    vibeColor: 'from-sky-600 via-indigo-600 to-purple-700',
+    vibeColor: 'from-sky-600 via-zinc-600 to-zinc-700',
     createdAt: '2026-09-08',
   },
 ];

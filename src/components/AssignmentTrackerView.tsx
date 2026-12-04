@@ -97,7 +97,7 @@ export const AssignmentTrackerView: React.FC = () => {
 
         <button
           onClick={() => setIsNewModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 rounded-xl shadow-sm shadow-purple-600/20 transition-all active:scale-95 self-start sm:self-auto"
+          className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-700 rounded-xl shadow-sm shadow-zinc-600/20 transition-all active:scale-95 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Assignment</span>
@@ -108,7 +108,7 @@ export const AssignmentTrackerView: React.FC = () => {
       <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-purple-700">
+            <span className="text-xs font-bold uppercase tracking-wider text-zinc-700">
               Semester Coursework Progress
             </span>
             <div className="flex items-baseline gap-3 mt-1">
@@ -141,7 +141,7 @@ export const AssignmentTrackerView: React.FC = () => {
         {/* Progress Bar */}
         <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
           <div
-            className="bg-gradient-to-r from-purple-600 to-emerald-500 h-2.5 rounded-full transition-all duration-500"
+            className="bg-zinc-900 h-2.5 rounded-full transition-all duration-500"
             style={{ width: `${progress.percentComplete}%` }}
           />
         </div>
@@ -159,7 +159,7 @@ export const AssignmentTrackerView: React.FC = () => {
                 onClick={() => setActiveStatusTab(tab)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'bg-purple-700 text-white shadow-sm font-semibold'
+                    ? 'bg-zinc-700 text-white shadow-sm font-semibold'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >
@@ -175,7 +175,7 @@ export const AssignmentTrackerView: React.FC = () => {
           <select
             value={selectedSubjectFilter}
             onChange={(e) => setSelectedSubjectFilter(e.target.value)}
-            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:border-purple-500"
+            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:border-zinc-500"
           >
             {allSubjects.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -207,7 +207,7 @@ export const AssignmentTrackerView: React.FC = () => {
                 className={`p-4 rounded-xl bg-white border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   isDone
                     ? 'border-slate-200 bg-slate-50/50 opacity-80'
-                    : 'border-slate-200 hover:border-purple-300 shadow-sm'
+                    : 'border-slate-200 hover:border-zinc-300 shadow-sm'
                 }`}
               >
                 <div className="flex items-start gap-3.5 min-w-0">
@@ -222,7 +222,7 @@ export const AssignmentTrackerView: React.FC = () => {
                     className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${
                       isDone
                         ? 'bg-emerald-600 border-emerald-600 text-white'
-                        : 'border-slate-300 hover:border-purple-500'
+                        : 'border-slate-300 hover:border-zinc-500'
                     }`}
                     aria-label={`Toggle completion for ${asg.title}`}
                   >
@@ -231,7 +231,7 @@ export const AssignmentTrackerView: React.FC = () => {
 
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-bold text-purple-700">{asg.subject}</span>
+                      <span className="font-bold text-zinc-700">{asg.subject}</span>
                       <span aria-hidden="true" className="text-slate-300">·</span>
                       <span className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${priorityClasses[asg.priority]}`}>
                         {asg.priority} Priority
@@ -276,7 +276,7 @@ export const AssignmentTrackerView: React.FC = () => {
                   <select
                     value={asg.status}
                     onChange={(e) => updateAssignmentStatus(asg.id, e.target.value as AssignmentStatus)}
-                    className="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-purple-500"
+                    className="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-zinc-500"
                   >
                     <option value="Pending">Pending</option>
                     <option value="In Progress">In Progress</option>
@@ -319,7 +319,7 @@ export const AssignmentTrackerView: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Calculus I - Homework Set 4"
-                  className="w-full text-xs sm:text-sm px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                  className="w-full text-xs sm:text-sm px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
                 />
               </div>
 
@@ -331,7 +331,7 @@ export const AssignmentTrackerView: React.FC = () => {
                   <select
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   >
                     {currentUser.subjects.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -347,7 +347,7 @@ export const AssignmentTrackerView: React.FC = () => {
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as AssignmentPriority)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   >
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>
@@ -366,7 +366,7 @@ export const AssignmentTrackerView: React.FC = () => {
                     required
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   >
                   </input>
                 </div>
@@ -379,7 +379,7 @@ export const AssignmentTrackerView: React.FC = () => {
                     type="time"
                     value={dueTime}
                     onChange={(e) => setDueTime(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   />
                 </div>
               </div>
@@ -391,7 +391,7 @@ export const AssignmentTrackerView: React.FC = () => {
                 <select
                   value={linkedGroupId}
                   onChange={(e) => setLinkedGroupId(e.target.value)}
-                  className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                  className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                 >
                   <option value="">None (Personal Task)</option>
                   {studyGroups.map((g) => (
@@ -409,7 +409,7 @@ export const AssignmentTrackerView: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. Problems 12-25 on page 94. Focus on integration by parts."
-                  className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white resize-none"
+                  className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white resize-none"
                 />
               </div>
 
@@ -423,7 +423,7 @@ export const AssignmentTrackerView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 rounded-xl shadow-sm transition-all"
+                  className="px-5 py-2 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-700 rounded-xl shadow-sm transition-all"
                 >
                   Save Assignment
                 </button>

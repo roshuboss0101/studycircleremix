@@ -89,7 +89,7 @@ export const CalendarScheduleView: React.FC = () => {
 
         <button
           onClick={() => setIsScheduleModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 rounded-xl shadow-sm shadow-purple-600/20 transition-all active:scale-95 self-start sm:self-auto"
+          className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-700 rounded-xl shadow-sm shadow-zinc-600/20 transition-all active:scale-95 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Schedule Study Session</span>
@@ -103,12 +103,12 @@ export const CalendarScheduleView: React.FC = () => {
         <div className="lg:col-span-7 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CalendarIcon className="w-5 h-5 text-purple-600" />
+              <CalendarIcon className="w-5 h-5 text-zinc-600" />
               <h2 className="font-['Outfit'] text-lg font-bold text-slate-900">
                 December 2026
               </h2>
             </div>
-            <span className="text-xs font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">
+            <span className="text-xs font-semibold text-zinc-700 bg-zinc-50 px-2.5 py-1 rounded-lg">
               Fall Semester
             </span>
           </div>
@@ -136,13 +136,13 @@ export const CalendarScheduleView: React.FC = () => {
                   onClick={() => setSelectedDate(dateStr)}
                   className={`min-h-[58px] sm:min-h-[66px] p-1.5 rounded-xl border flex flex-col justify-between text-left transition-all relative ${
                     isSelected
-                      ? 'border-purple-600 bg-purple-50/70 shadow-sm ring-1 ring-purple-600'
+                      ? 'border-zinc-600 bg-zinc-50/70 shadow-sm ring-1 ring-zinc-600'
                       : 'border-slate-100 bg-slate-50/40 hover:bg-slate-100 hover:border-slate-200'
                   }`}
                 >
                   <span
                     className={`text-xs font-bold tabular-nums ${
-                      isSelected ? 'text-purple-700' : 'text-slate-700'
+                      isSelected ? 'text-zinc-700' : 'text-slate-700'
                     }`}
                   >
                     {dayNum}
@@ -153,7 +153,7 @@ export const CalendarScheduleView: React.FC = () => {
                       {sessions.slice(0, 2).map((s) => (
                         <div
                           key={s.id}
-                          className="text-[9px] font-semibold text-purple-800 bg-purple-100/90 rounded px-1 py-0.2 truncate"
+                          className="text-[9px] font-semibold text-zinc-800 bg-zinc-100/90 rounded px-1 py-0.2 truncate"
                         >
                           {s.startTime} {s.subject}
                         </div>
@@ -174,7 +174,7 @@ export const CalendarScheduleView: React.FC = () => {
         {/* Right Column: Day Agenda Timeline (5 cols on lg) */}
         <div className="lg:col-span-5 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
           <div className="border-b border-slate-100 pb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-purple-700">
+            <span className="text-xs font-bold uppercase tracking-wider text-zinc-700">
               Selected Day Agenda
             </span>
             <h3 className="font-['Outfit'] text-lg font-bold text-slate-900 mt-0.5">
@@ -200,7 +200,7 @@ export const CalendarScheduleView: React.FC = () => {
                     setDate(selectedDate);
                     setIsScheduleModalOpen(true);
                   }}
-                  className="mt-2 px-3 py-1.5 bg-purple-600 text-white rounded-lg text-xs font-semibold hover:bg-purple-700 transition-colors"
+                  className="mt-2 px-3 py-1.5 bg-zinc-600 text-white rounded-lg text-xs font-semibold hover:bg-zinc-700 transition-colors"
                 >
                   Schedule for this day
                 </button>
@@ -211,10 +211,10 @@ export const CalendarScheduleView: React.FC = () => {
                 return (
                   <div
                     key={session.id}
-                    className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-purple-50/30 hover:border-purple-200 transition-all space-y-2.5"
+                    className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-zinc-50/30 hover:border-zinc-200 transition-all space-y-2.5"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-purple-700">{session.subject}</span>
+                      <span className="font-bold text-zinc-700">{session.subject}</span>
                       <span className="text-slate-400 font-medium">{session.groupName}</span>
                     </div>
 
@@ -265,7 +265,7 @@ export const CalendarScheduleView: React.FC = () => {
                         className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
                           isAttending
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
-                            : 'bg-purple-600 text-white hover:bg-purple-700 shadow-sm shadow-purple-600/20'
+                            : 'bg-zinc-600 text-white hover:bg-zinc-700 shadow-sm shadow-zinc-600/20'
                         }`}
                       >
                         {isAttending ? 'Attending ✓' : 'RSVP Join'}
@@ -301,7 +301,7 @@ export const CalendarScheduleView: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Calculus Midterm Mock Exam Solve-along"
-                  className="w-full text-xs sm:text-sm px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                  className="w-full text-xs sm:text-sm px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
                 />
               </div>
 
@@ -313,7 +313,7 @@ export const CalendarScheduleView: React.FC = () => {
                   <select
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   >
                     {currentUser.subjects.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -329,7 +329,7 @@ export const CalendarScheduleView: React.FC = () => {
                   <select
                     value={groupId}
                     onChange={(e) => setGroupId(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   >
                     {studyGroups.map((g) => (
                       <option key={g.id} value={g.id}>{g.name}</option>
@@ -348,7 +348,7 @@ export const CalendarScheduleView: React.FC = () => {
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   />
                 </div>
 
@@ -361,7 +361,7 @@ export const CalendarScheduleView: React.FC = () => {
                     required
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   />
                 </div>
 
@@ -374,7 +374,7 @@ export const CalendarScheduleView: React.FC = () => {
                     required
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                    className="w-full text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
                   />
                 </div>
               </div>
@@ -389,7 +389,7 @@ export const CalendarScheduleView: React.FC = () => {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Science Library Room 204 or Google Meet"
-                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
                 />
               </div>
 
@@ -402,7 +402,7 @@ export const CalendarScheduleView: React.FC = () => {
                   value={meetingLink}
                   onChange={(e) => setMeetingLink(e.target.value)}
                   placeholder="https://meet.google.com/..."
-                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
                 />
               </div>
 
@@ -415,7 +415,7 @@ export const CalendarScheduleView: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. Solving past 2024 midterm derivatives and answering question 14."
-                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white resize-none"
+                  className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white resize-none"
                 />
               </div>
 
@@ -429,7 +429,7 @@ export const CalendarScheduleView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 rounded-xl shadow-sm transition-all"
+                  className="px-5 py-2 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-700 rounded-xl shadow-sm transition-all"
                 >
                   Confirm & Schedule
                 </button>

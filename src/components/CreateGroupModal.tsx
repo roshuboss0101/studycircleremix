@@ -83,7 +83,7 @@ export const CreateGroupModal: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Calculus I Midterm Warriors"
-              className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+              className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
             />
           </div>
 
@@ -96,7 +96,7 @@ export const CreateGroupModal: React.FC = () => {
               <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
               >
                 {currentUser.subjects.map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -117,7 +117,7 @@ export const CreateGroupModal: React.FC = () => {
               <select
                 value={semester}
                 onChange={(e) => setSemester(e.target.value as Semester)}
-                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
               >
                 <option value="Semester 1">Semester 1</option>
                 <option value="Semester 2">Semester 2</option>
@@ -130,7 +130,7 @@ export const CreateGroupModal: React.FC = () => {
           {/* Primary Goal */}
           <div>
             <label className="text-xs font-bold text-slate-800 block mb-1 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-purple-600" />
+              <Sparkles className="w-3.5 h-3.5 text-zinc-600" />
               <span>Primary Circle Goal *</span>
             </label>
             <input
@@ -139,7 +139,7 @@ export const CreateGroupModal: React.FC = () => {
               value={goal}
               onChange={(e) => setGoal(e.target.value)}
               placeholder="e.g. Score an A on Midterm 1 by solving 100+ past exam derivative problems together."
-              className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+              className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
             />
           </div>
 
@@ -156,7 +156,7 @@ export const CreateGroupModal: React.FC = () => {
                 value={meetingSchedule}
                 onChange={(e) => setMeetingSchedule(e.target.value)}
                 placeholder="e.g. Tuesdays & Thursdays · 6:30 PM - 8:00 PM"
-                className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
               />
             </div>
 
@@ -167,7 +167,7 @@ export const CreateGroupModal: React.FC = () => {
               <select
                 value={meetingType}
                 onChange={(e) => setMeetingType(e.target.value as any)}
-                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500"
+                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500"
               >
                 <option value="Campus Library">Campus Library</option>
                 <option value="Online (Google Meet)">Online (Google Meet)</option>
@@ -189,7 +189,7 @@ export const CreateGroupModal: React.FC = () => {
               value={meetingLocation}
               onChange={(e) => setMeetingLocation(e.target.value)}
               placeholder="e.g. Science Library Room 204 or meet.google.com/xyz"
-              className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+              className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
             />
           </div>
 
@@ -206,7 +206,7 @@ export const CreateGroupModal: React.FC = () => {
                 max={12}
                 value={maxMembers}
                 onChange={(e) => setMaxMembers(Number(e.target.value))}
-                className="w-full accent-purple-600 mt-2"
+                className="w-full accent-zinc-600 mt-2"
               />
               <span className="text-[10px] text-slate-400 block mt-1">
                 Optimal study groups have 4 to 8 members
@@ -223,7 +223,7 @@ export const CreateGroupModal: React.FC = () => {
                 value={tagsInput}
                 onChange={(e) => setTagsInput(e.target.value)}
                 placeholder="Limits, Integrals, Midterm"
-                className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white"
+                className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white"
               />
             </div>
           </div>
@@ -238,7 +238,7 @@ export const CreateGroupModal: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Share how you plan to conduct sessions, work on assignments, or prepare for tests..."
-              className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-purple-500 focus:bg-white resize-none"
+              className="w-full text-xs px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-zinc-500 focus:bg-white resize-none"
             />
           </div>
 
@@ -253,7 +253,7 @@ export const CreateGroupModal: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 rounded-xl shadow-md shadow-purple-600/20 transition-all active:scale-95"
+              className="px-6 py-2.5 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-700 rounded-xl shadow-md shadow-zinc-600/20 transition-all active:scale-95"
             >
               Launch Study Circle
             </button>
