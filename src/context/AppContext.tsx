@@ -27,6 +27,7 @@ interface AppContextType {
   currentUser: StudentProfile;
   allStudents: StudentProfile[];
   switchStudent: (studentId: string) => void;
+  createDemoStudent: (name: string, major: string) => void;
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
   studyGroups: StudyGroup[];
@@ -229,6 +230,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (target) {
       showToast(`Switched account to ${target.name} (${target.major})`, 'info');
     }
+  };
+
+  const createDemoStudent = (name: string, major: string) => {
+    const id = `student-${crypto.randomUUID()}`;
+    const student: StudentProfile = {
+      id, name: name.trim(), major: major.trim(), email: '', college: '',
+      semester: 'Semester 1', subjects: [], bio: '', studyStreakDays: 0,
+      avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(id)}`,
+    };
+    setAllStudents((students) => [...students, student]);
+    setCurrentUserId(id);
   };
 
   // Update profile and propagate name/avatar updates to groups, requests, and sessions
@@ -488,6 +500,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentUser,
         allStudents,
         switchStudent,
+        createDemoStudent,
         activeTab,
         setActiveTab,
         studyGroups,

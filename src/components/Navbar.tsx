@@ -16,7 +16,7 @@ import {
   Bell,
 } from 'lucide-react';
 
-export const Navbar: React.FC = () => {
+export const Navbar: React.FC<{ onSignOut: () => void }> = ({ onSignOut }) => {
   const {
     activeTab,
     setActiveTab,
@@ -203,6 +203,7 @@ export const Navbar: React.FC = () => {
                   >
                     View & Edit Profile Details →
                   </button>
+                  <button onClick={onSignOut} className="w-full text-center text-xs text-zinc-700 hover:text-zinc-950 font-medium py-2">Sign out of demo</button>
                 </div>
               </div>
             )}
