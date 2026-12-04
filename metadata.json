@@ -1,0 +1,8 @@
+{
+  "name": "Remix StudyCircle - College Study Group \u0026 Assignment Hub",
+  "description": "College study-group discovery and management platform for students to find classmates, join study circles via reels or explore feed, track assignments, and schedule sessions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
