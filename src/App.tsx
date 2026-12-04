@@ -15,7 +15,7 @@ import { CheckCircle2, Info, AlertTriangle, Users } from 'lucide-react';
 import { Semester } from './types';
 
 const AppContent: React.FC = () => {
-  const { activeTab, toast, setIsTeacherGuideOpen, allStudents, switchStudent, createDemoStudent, setActiveTab } = useApp();
+  const { activeTab, toast, setIsTeacherGuideOpen, allStudents, switchStudent, createDemoStudent, setActiveTab, hasSelectedStudent } = useApp();
   const [creatingAccount, setCreatingAccount] = React.useState(false);
   const [name, setName] = React.useState('');
   const [major, setMajor] = React.useState('');
@@ -58,7 +58,7 @@ const AppContent: React.FC = () => {
     setFormError('');
   };
 
-  if (!signedIn) return (
+  if (!signedIn || !hasSelectedStudent) return (
     <main className="min-h-screen bg-[#fafafa] text-zinc-900 flex items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
         <div className="flex items-center gap-2 font-bold text-lg tracking-tight"><span className="w-9 h-9 rounded-lg bg-zinc-900 text-white flex items-center justify-center"><Users className="w-5 h-5" /></span>StudyCircle</div>
@@ -76,7 +76,7 @@ const AppContent: React.FC = () => {
           {allStudents.map(student => <button key={student.id} onClick={() => signIn(student.id)} className="w-full flex items-center gap-4 p-4 text-left hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-zinc-900 focus-visible:outline-offset-[-2px]">
             <img src={student.avatarUrl} alt="" className="w-10 h-10 rounded-full bg-zinc-100" /><span className="flex-1 min-w-0"><span className="block text-sm font-semibold">{student.name}</span><span className="block text-xs text-zinc-500 mt-1">{student.major}</span></span><span aria-hidden="true" className="text-zinc-400">→</span>
           </button>)}
-        </div><button onClick={() => setCreatingAccount(true)} className="mt-4 w-full rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm font-semibold hover:bg-zinc-50">Create a demo account</button></>}
+        </div>{allStudents.length === 0 && <p className="mt-4 text-sm text-zinc-500">No accounts yet. Create one to get started.</p>}<button onClick={() => setCreatingAccount(true)} className="mt-4 w-full rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm font-semibold hover:bg-zinc-50">Create a demo account</button></>}
         <p className="mt-5 text-xs leading-relaxed text-zinc-500">This is a demo, not a secure login. Data is stored in this browser.</p>
       </div>
     </main>

@@ -25,6 +25,7 @@ interface ToastNotification {
 
 interface AppContextType {
   currentUser: StudentProfile;
+  hasSelectedStudent: boolean;
   allStudents: StudentProfile[];
   switchStudent: (studentId: string) => void;
   createDemoStudent: (profile: Pick<StudentProfile, 'name' | 'college' | 'major' | 'semester' | 'subjects'>) => void;
@@ -132,14 +133,15 @@ function saveToStorage<T>(key: string, value: T): void {
 }
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Demo students list (loaded from localStorage, mockData.ts used only when empty)
+  // Keep user-created demo accounts while removing the original preset accounts.
   const [allStudents, setAllStudents] = useState<StudentProfile[]>(() =>
-    loadFromStorage<StudentProfile[]>(STORAGE_KEYS.students, DEMO_STUDENTS, Array.isArray)
+    loadFromStorage<StudentProfile[]>(STORAGE_KEYS.students, [], Array.isArray)
+      .filter((student) => !['student-1', 'student-2', 'student-3'].includes(student.id))
   );
 
   // Current active student
   const [currentUserId, setCurrentUserId] = useState<string>(() =>
-    loadStringFromStorage(STORAGE_KEYS.currentUserId, DEMO_STUDENTS[0].id)
+    loadStringFromStorage(STORAGE_KEYS.currentUserId, '')
   );
 
   const currentUser = allStudents.find((s) => s.id === currentUserId) || allStudents[0] || DEMO_STUDENTS[0];
@@ -294,14 +296,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const resetDemoData = () => {
     try {
       Object.values(STORAGE_KEYS).forEach((key) => {
-        window.localStorage.removeItem(key);
+        if (key !== STORAGE_KEYS.students && key !== STORAGE_KEYS.currentUserId) {
+          window.localStorage.removeItem(key);
+        }
       });
     } catch {
       // Ignore storage errors gracefully
     }
 
-    setAllStudents(DEMO_STUDENTS);
-    setCurrentUserId(DEMO_STUDENTS[0].id);
+    // Preserve locally created accounts when resetting the sample study data.
     setStudyGroups(INITIAL_STUDY_GROUPS);
     setJoinRequests(INITIAL_JOIN_REQUESTS);
     setAssignments(INITIAL_ASSIGNMENTS);
@@ -497,6 +500,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     <AppContext.Provider
       value={{
         currentUser,
+        hasSelectedStudent: allStudents.some((student) => student.id === currentUserId),
         allStudents,
         switchStudent,
         createDemoStudent,
