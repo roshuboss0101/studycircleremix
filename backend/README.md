@@ -1,5 +1,10 @@
 # StudyCircle backend modules
 
+The repository is organized into two top-level application areas:
+
+- `frontend/` — the React/Vite app
+- `backend/` — these backend feature contracts
+
 This folder contains the backend boundaries for each StudyCircle feature. The modules define the data and operations the frontend will need; database and authentication wiring can be added behind these boundaries later.
 
 Modules:

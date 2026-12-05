@@ -26,10 +26,12 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
+        working-directory: frontend
       - run: bun run build
+        working-directory: frontend
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: frontend/dist
       - id: deployment
         uses: actions/deploy-pages@v4
