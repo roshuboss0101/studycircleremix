@@ -88,7 +88,7 @@ const AppContent: React.FC = () => {
       <Navbar onSignOut={signOut} />
 
       {/* Main Content Viewport */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-20 md:pb-16">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-20 md:pb-16 md:ml-60 md:max-w-none">
         {activeTab === 'dashboard' && <DashboardView />}
         {activeTab === 'reels' && <ReelsDiscoveryView />}
         {activeTab === 'explore' && <GroupExploreView />}
@@ -100,7 +100,7 @@ const AppContent: React.FC = () => {
 
       {/* Footer (Clean, no pseudo-technical clutter or fake status tickers) */}
       <footer className="border-t border-zinc-200 bg-[#fafafa] py-6 hidden md:block">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 md:ml-60 md:max-w-none">
           <div className="flex items-center gap-2">
             <span className="font-['Outfit'] font-bold text-zinc-900 text-sm">
               StudyCircle
