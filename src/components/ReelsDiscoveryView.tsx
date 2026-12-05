@@ -33,21 +33,15 @@ export const ReelsDiscoveryView: React.FC = () => {
   } = useApp();
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedSubject, setSelectedSubject] = useState('All');
   const [joinMessage, setJoinMessage] = useState('');
   const [showJoinInput, setShowJoinInput] = useState(false);
   const [isSaved, setIsSaved] = useState<Record<string, boolean>>({});
+  const lastScrollAt = useRef(0);
 
-  // Filter study groups
-  const filteredGroups = studyGroups.filter((g) => {
-    if (selectedSubject === 'All') return true;
-    return g.subject === selectedSubject;
-  });
+  // Reels are browsed as one continuous feed.
+  const filteredGroups = studyGroups;
 
   const activeGroup: StudyGroup | undefined = filteredGroups[currentIndex] || filteredGroups[0];
-
-  // Subject options
-  const subjects = ['All', ...Array.from(new Set(studyGroups.map((g) => g.subject)))];
 
   // Navigate with clamp
   const handlePrev = () => {
@@ -58,6 +52,14 @@ export const ReelsDiscoveryView: React.FC = () => {
   const handleNext = () => {
     setCurrentIndex((prev) => (prev < filteredGroups.length - 1 ? prev + 1 : 0));
     setShowJoinInput(false);
+  };
+
+  const handleScroll = (delta: number) => {
+    const now = Date.now();
+    if (now - lastScrollAt.current < 450) return;
+    lastScrollAt.current = now;
+    if (delta > 0) handleNext();
+    if (delta < 0) handlePrev();
   };
 
   // Keyboard navigation
@@ -77,13 +79,7 @@ export const ReelsDiscoveryView: React.FC = () => {
   if (!activeGroup) {
     return (
       <div className="p-12 text-center bg-white rounded-2xl border border-slate-200">
-        <p className="text-slate-600 font-medium">No study groups match this subject filter.</p>
-        <button
-          onClick={() => setSelectedSubject('All')}
-          className="mt-3 px-4 py-2 bg-zinc-600 text-white rounded-lg text-xs font-semibold"
-        >
-          Reset Filter
-        </button>
+        <p className="text-slate-600 font-medium">No study groups are available yet.</p>
       </div>
     );
   }
@@ -112,30 +108,9 @@ export const ReelsDiscoveryView: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto space-y-4">
-      {/* Top Filter & View Toggle Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1.5">
-            Subject:
-          </span>
-          {subjects.map((subj) => (
-            <button
-              key={subj}
-              onClick={() => {
-                setSelectedSubject(subj);
-                setCurrentIndex(0);
-              }}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-colors ${
-                selectedSubject === subj
-                  ? 'bg-zinc-700 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              {subj}
-            </button>
-          ))}
-        </div>
-
+      {/* Feed navigation */}
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs text-slate-500">Scroll to browse study circles</p>
         <button
           onClick={() => setActiveTab('explore')}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors shrink-0 self-end sm:self-auto"
@@ -146,7 +121,15 @@ export const ReelsDiscoveryView: React.FC = () => {
       </div>
 
       {/* Main Reels Card Canvas */}
-      <div className="relative w-full h-[620px] sm:h-[660px] rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between p-6 sm:p-10 text-white select-none transition-all duration-300">
+      <div
+        className="relative w-full h-[620px] sm:h-[660px] rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between p-6 sm:p-10 text-white select-none transition-all duration-300 overscroll-contain"
+        onWheel={(event) => handleScroll(event.deltaY)}
+        onTouchStart={(event) => { (event.currentTarget as HTMLDivElement).dataset.touchY = String(event.touches[0].clientY); }}
+        onTouchEnd={(event) => {
+          const startY = Number((event.currentTarget as HTMLDivElement).dataset.touchY || event.changedTouches[0].clientY);
+          handleScroll(startY - event.changedTouches[0].clientY);
+        }}
+      >
         {/* Dynamic Gradient Backdrop */}
         <div
           className="absolute inset-0 bg-zinc-800 transition-all duration-500"
@@ -168,12 +151,6 @@ export const ReelsDiscoveryView: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Reels Counter */}
-            <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-xs font-bold text-white/90 tabular-nums border border-white/10">
-              {currentIndex + 1} / {filteredGroups.length}
-            </span>
-          </div>
         </div>
 
         {/* Center / Bottom Content Area */}
